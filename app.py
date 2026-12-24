@@ -1,3 +1,18 @@
+import os
+import urllib.request
+
+MODEL_URL ="https://github.com/Zuhaibamer291-debug/fashion-classifier-mlflow/releases/download/v1.0/best_fashion_resnet18.pth"
+MODEL_PATH = "best_fashion_resnet18.pth"
+
+@st.cache_resource
+def load_model():
+    if not os.path.exists(MODEL_PATH):
+        with st.spinner("Downloading model weights..."):
+            urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+    model = build_model(len(TARGET_CLASSES))
+    model.load_state_dict(torch.load(MODEL_PATH, map_location="cpu"))
+    model.eval()
+    return model
 import streamlit as st
 import torch
 from PIL import Image
