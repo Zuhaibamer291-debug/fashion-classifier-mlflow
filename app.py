@@ -9,12 +9,12 @@ from PIL import Image
 from transformers import CLIPProcessor, CLIPModel
 
 # --- Config ---
-MODEL_URL = "https://github.com/Zuhaibamer291-debug/fashion-classifier-mlflow/releases/download/v1.0/best_fashion_resnet18.pth"
-MODEL_PATH = "best_fashion_resnet18.pth"
+MODEL_URL = "https://github.com/Zuhaibamer291-debug/fashion-classifier-mlflow/releases/download/v2.0/best_fashion_resnet50.pth"
+MODEL_PATH = "best_fashion_resnet50.pth"
 
+# Exact sorted class order from your ResNet50 training script
 RESNET_CLASSES = [
-    "Tshirts", "Shirts", "Jeans", "Trousers", "Casual Shoes",
-    "Sports Shoes", "Sandals", "Dresses", "Jackets", "Bags"
+    "Bag", "Dress", "Jacket", "Jeans", "Sandal", "Shirt", "Shoes", "T-shirt"
 ]
 
 CLIP_CLASSES = [
@@ -35,9 +35,9 @@ CLIP_LABELS = [
     "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"
 ]
 
-# --- Model 1: Your Trained ResNet18 ---
-def build_resnet(num_classes, dropout=0.3):
-    model = models.resnet18(weights=None)
+# --- Model 1: Your Trained ResNet50 ---
+def build_resnet50(num_classes, dropout=0.3):
+    model = models.resnet50(weights=None)
     in_features = model.fc.in_features
     model.fc = nn.Sequential(
         nn.Dropout(dropout),
@@ -46,11 +46,11 @@ def build_resnet(num_classes, dropout=0.3):
     return model
 
 @st.cache_resource
-def load_resnet():
+def load_resnet50():
     if not os.path.exists(MODEL_PATH):
-        with st.spinner("Downloading ResNet18 model weights..."):
+        with st.spinner("Downloading ResNet50 model weights..."):
             urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
-    model = build_resnet(len(RESNET_CLASSES))
+    model = build_resnet50(len(RESNET_CLASSES))
     model.load_state_dict(torch.load(MODEL_PATH, map_location="cpu"))
     model.eval()
     return model
@@ -77,7 +77,7 @@ st.write("Upload any real-world clothing or footwear photo.")
 
 model_choice = st.selectbox(
     "Choose which model to use:",
-    ["FashionCLIP (Pretrained)", "ResNet18 (Trained by Us)"]
+    ["ResNet50 (Trained by Us)", "FashionCLIP (Pretrained)"]
 )
 
 uploaded_file = st.file_uploader("Choose an image...", type=["jpg", "jpeg", "png", "webp"])
@@ -95,7 +95,7 @@ if uploaded_file is not None:
             top3_prob, top3_idx = torch.topk(probs, 3)
         labels = CLIP_LABELS
     else:
-        model = load_resnet()
+        model = load_resnet50()
         x = resnet_transform(image).unsqueeze(0)
         with torch.no_grad():
             probs = F.softmax(model(x), dim=1)[0]
