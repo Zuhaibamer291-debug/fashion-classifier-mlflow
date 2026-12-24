@@ -1,12 +1,12 @@
 # Fashion & Clothing Image Classifier (PyTorch + Optuna + MLflow)
 
-A deep learning web app that classifies real-world clothing and footwear images into 10 categories using a fine-tuned **PyTorch ResNet18** model, tuned with **Optuna**, tracked with **MLflow**, and deployed with **Streamlit**.
+A deep learning web app that classifies real-world clothing and footwear images into 10 categories using a fine-tuned **PyTorch ResNet50** model, tuned with **Optuna**, tracked with **MLflow**, and deployed with **Streamlit**.
 
 ## Categories
 - Tshirts, Shirts, Jeans, Trousers, Casual Shoes, Sports Shoes, Sandals, Dresses, Jackets, Bags
 
 ## Tech Stack
-- **Model:** PyTorch (Transfer Learning with ResNet18)
+- **Model:** PyTorch (Transfer Learning with ResNet50)
 - **Dataset:** `ashraq/fashion-product-images-small` (RGB product photos)
 - **Hyperparameter Tuning:** Optuna
 - **Experiment Tracking:** MLflow
