@@ -14,7 +14,7 @@ A deep learning web app that classifies real-world clothing and footwear images 
 
 ## Project Structure
 - `notebook.ipynb` — Google Colab training, Optuna tuning, and MLflow tracking
-- `best_fashion_resnet18.pth` — Best trained ResNet18 model weights
+- `best_fashion_resnet50.pth` — Best trained ResNet18 model weights
 - `app.py` — Streamlit web application
 - `requirements.txt` — Python dependencies
 
