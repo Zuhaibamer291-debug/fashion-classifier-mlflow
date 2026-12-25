@@ -3,7 +3,7 @@
 A deep learning web app that classifies real-world clothing and footwear images into 10 categories using a fine-tuned **PyTorch ResNet50** model, tuned with **Optuna**, tracked with **MLflow**, and deployed with **Streamlit**.
 
 ## Categories
-- Tshirts, Shirts, Jeans, Trousers, Casual Shoes, Sports Shoes, Sandals, Dresses, Jackets, Bags
+- Tshirts, Shirts, Jeans, Trousers, Shoes, Sneakers, Sandals, Dress, coat and Jackets, Bags
 
 ## Tech Stack
 - **Model:** PyTorch (Transfer Learning with ResNet50)
