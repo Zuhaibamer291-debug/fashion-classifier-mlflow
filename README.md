@@ -25,11 +25,11 @@ Data split: 70% train (4,353), 15% validation (933), 15% test (933).
 
 ## Project Structure
 - `Fashion_Training_MLflow.ipynb` — Google Colab training, Optuna tuning, and MLflow tracking
-- `best_fashion_resnet50.pth` — Best trained ResNet50 model weights (in GitHub Releases, v3.0)
+- `best_fashion_resnet50.pth` — Best trained ResNet50 model weights (in GitHub Releases, v2.0)
 - `app.py` — Streamlit web application
 - `requirements.txt` — Python dependencies
 
-- ## Contributors
+## Contributors
 - [Abdullah Tariq](https://github.com/AbdullahTariq2718)
 - [Hassan Ahmad](https://github.com/HassanAhmad9959)
 - [Zumair Ahmed Qureshi](https://github.com/zumairahmedqureshi)
